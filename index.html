@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <link rel="icon" type="image/png" href="Ảnh T&H/Ảnh_iconweb.png" />
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+
+    <title>Kỷ niệm T&H</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <div id="app">
+      <!-- =====================================================
+       SCENE 1 — CHAT
+  ====================================================== -->
+
+      <section id="chatScene" class="scene active">
+        <div class="chat-phone">
+          <header class="chat-header">
+            <div class="avatar">
+              <img src="Ảnh T&H/Thanh Trúc.jpg" alt="Thúy Hằng" />
+            </div>
+
+            <div class="header-info">
+              <div class="header-name">Thanh Trúc</div>
+              <div class="header-status">Online</div>
+            </div>
+          </header>
+
+          <main class="chat-messages" id="messages">
+            <div class="message them" style="animation-delay: 0.5s">
+              Bn Hằng ưiii
+            </div>
+
+            <div class="message them" style="animation-delay: 2s">
+              Hg bt từ lúc nào mà tui dí bn Hằng thân thiết tới bây dờ ha
+            </div>
+
+            <div class="message me" style="animation-delay: 3.5s">
+              Tui cx hg bt luôn
+            </div>
+
+            <div class="photo-message message them" style="animation-delay: 5s">
+              <img src="Ảnh T&H/Firstpic.jpg" alt="" />
+            </div>
+
+            <div class="message them" style="animation-delay: 6.5s">
+              Hình đầu tiên tui dí bn Hằng chụp chung nè
+            </div>
+
+            <div class="message me" style="animation-delay: 8s">
+              Adu:") ttruc còn giữ luôn hả
+            </div>
+
+            <div class="message them" style="animation-delay: 9.5s">
+              Còn chớ
+            </div>
+
+            <div class="message them" style="animation-delay: 11s">
+              Tui có xóa tin nhắn như bn Hằng đâu 😒
+            </div>
+
+            <div class="message me" style="animation-delay: 12.5s">:")</div>
+
+            <div class="message them" style="animation-delay: 14s">
+              Mà bn Hằng sắp đi gòi hg còn ở đây dí tui nx
+            </div>
+
+            <div class="message them" style="animation-delay: 15.5s">
+              Hg còn cơ hội chụp hình chung nx gòi:(
+            </div>
+            <div class="message them" style="animation-delay: 17s">
+              Thoi thì dờ dòm lại mấy tấm hình tui dí bn Hằng chụp chung ha
+            </div>
+            <div class="message them" style="animation-delay: 18.5s">
+              Bn Hằng thả tim để ngồi coi lại ảnh chung dí tui nhennnnn 😁
+            </div>
+          </main>
+
+          <div class="chat-input">
+            <div class="fake-input">Nhập tin</div>
+
+            <button class="send-button" id="startButton">♡</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+       SCENE 2 — FLOATING UNIVERSE
+  ====================================================== -->
+
+      <section id="universeScene" class="scene">
+        <div id="stars"></div>
+
+        <div id="universe"></div>
+
+        <button class="universe-next" id="universeNext">
+          Đọc thư của ttruc
+        </button>
+      </section>
+
+      <!-- =====================================================
+       SCENE 3 — LETTER
+  ====================================================== -->
+
+      <section id="letterScene" class="scene">
+        <!-- Nền: sao (lấy lại từ Scene 2) + quầng sáng hồng cam -->
+        <div class="letter-stars" id="letterStars"></div>
+        <div class="letter-aura"></div>
+        <div class="letter-aura hot"></div>
+
+        <!-- Phong thư -->
+        <div class="envelope-stage" id="envelopeStage">
+          <div
+            class="envelope"
+            id="envelope"
+            role="button"
+            tabindex="0"
+            aria-label="Chạm để mở lá thư"
+          >
+            <div class="env-sway" id="envSway">
+              <div class="env-back"></div>
+              <div class="env-light"></div>
+
+              <!-- Nắp thư: mặt ngoài + mặt trong (lật 3D) -->
+              <div class="env-flap">
+                <div class="flap-face"></div>
+                <div class="flap-inner"></div>
+              </div>
+
+              <!-- Tờ giấy bên trong -->
+              <div class="env-paper" id="envPaper"></div>
+
+              <!-- Mặt trước phong thư (3 nếp gấp) -->
+              <div class="env-front">
+                <i class="ef-l"></i><i class="ef-r"></i><i class="ef-b"></i>
+              </div>
+
+              <!-- Con dấu trái tim -->
+              <div class="env-seal" id="envSeal">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"
+                  />
+                </svg>
+              </div>
+              <div class="seal-burst" id="sealBurst"></div>
+            </div>
+          </div>
+
+          <p class="env-whisper">Có một điều tui muốn nói với bạn…</p>
+          <p class="env-hint">Chạm vào lá thư nha, bn Hằng ♡</p>
+        </div>
+
+        <!-- Trang thư -->
+        <div class="letter" id="letter">
+          <div class="letter-title">Gửi bn Hằng</div>
+
+          <div class="letter-content" id="letterText"></div>
+
+          <div class="letter-actions" id="letterActions">
+            <button class="letter-next" id="letterNext">Tiếp →</button>
+          </div>
+        </div>
+
+        <button class="letter-back" id="letterBack">← Quay lại xem ảnh</button>
+      </section>
+
+      <!-- SCENE 4 — FINAL -->
+      <section id="finalScene" class="scene">
+        <div class="final-wrap">
+          <div class="final-planes-wrap">
+            <!-- Máy bay lớn (Màu vàng 3D) -->
+            <div class="paper-plane-3d plane-main">
+              <svg
+                viewBox="0 115 560 380"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <defs>
+                  <linearGradient
+                    id="y-top"
+                    x1="0%"
+                    y1="0%"
+                    x2="100%"
+                    y2="100%"
+                  >
+                    <stop offset="0%" stop-color="#FFE57A" />
+                    <stop offset="100%" stop-color="#FACC15" />
+                  </linearGradient>
+                  <linearGradient
+                    id="y-inner"
+                    x1="0%"
+                    y1="100%"
+                    x2="100%"
+                    y2="0%"
+                  >
+                    <stop offset="0%" stop-color="#B8650E" />
+                    <stop offset="100%" stop-color="#EBA83A" />
+                  </linearGradient>
+                  <linearGradient
+                    id="y-right"
+                    x1="20%"
+                    y1="0%"
+                    x2="80%"
+                    y2="100%"
+                  >
+                    <stop offset="0%" stop-color="#FFE066" />
+                    <stop offset="100%" stop-color="#F9D142" />
+                  </linearGradient>
+                  <linearGradient
+                    id="y-small"
+                    x1="0%"
+                    y1="100%"
+                    x2="100%"
+                    y2="0%"
+                  >
+                    <stop offset="0%" stop-color="#F6C945" />
+                    <stop offset="100%" stop-color="#FFE066" />
+                  </linearGradient>
+                </defs>
+                <!-- Cánh trên (trái) -->
+                <polygon points="0,155 555,122 108,255" fill="url(#y-top)" />
+                <!-- Nếp gấp bên trong (tối) -->
+                <polygon
+                  points="108,255 555,122 175,310 100,410"
+                  fill="url(#y-inner)"
+                />
+                <!-- Cánh phải lớn -->
+                <polygon
+                  points="555,122 175,310 385,490"
+                  fill="url(#y-right)"
+                />
+                <!-- Tam giác nhỏ phía dưới -->
+                <polygon
+                  points="100,410 175,310 222,355"
+                  fill="url(#y-small)"
+                />
+              </svg>
+            </div>
+
+            <!-- Máy bay nhỏ (Màu vàng hồng 3D bay kèm) -->
+            <div class="paper-plane-3d plane-sub">
+              <svg
+                viewBox="0 115 560 380"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <defs>
+                  <linearGradient
+                    id="p-top"
+                    x1="0%"
+                    y1="0%"
+                    x2="100%"
+                    y2="100%"
+                  >
+                    <stop offset="0%" stop-color="#FFD1DC" />
+                    <stop offset="100%" stop-color="#FB7185" />
+                  </linearGradient>
+                  <linearGradient
+                    id="p-inner"
+                    x1="0%"
+                    y1="100%"
+                    x2="100%"
+                    y2="0%"
+                  >
+                    <stop offset="0%" stop-color="#9F1239" />
+                    <stop offset="100%" stop-color="#F0607F" />
+                  </linearGradient>
+                  <linearGradient
+                    id="p-right"
+                    x1="20%"
+                    y1="0%"
+                    x2="80%"
+                    y2="100%"
+                  >
+                    <stop offset="0%" stop-color="#FFB3C6" />
+                    <stop offset="100%" stop-color="#FB6F92" />
+                  </linearGradient>
+                  <linearGradient
+                    id="p-small"
+                    x1="0%"
+                    y1="100%"
+                    x2="100%"
+                    y2="0%"
+                  >
+                    <stop offset="0%" stop-color="#F43F5E" />
+                    <stop offset="100%" stop-color="#FF9DB4" />
+                  </linearGradient>
+                </defs>
+                <!-- Cánh trên (trái) -->
+                <polygon points="0,155 555,122 108,255" fill="url(#p-top)" />
+                <!-- Nếp gấp bên trong (tối) -->
+                <polygon
+                  points="108,255 555,122 175,310 100,410"
+                  fill="url(#p-inner)"
+                />
+                <!-- Cánh phải lớn -->
+                <polygon
+                  points="555,122 175,310 385,490"
+                  fill="url(#p-right)"
+                />
+                <!-- Tam giác nhỏ phía dưới -->
+                <polygon
+                  points="100,410 175,310 222,355"
+                  fill="url(#p-small)"
+                />
+              </svg>
+            </div>
+          </div>
+
+          <div class="final-heading" id="finalHeading">
+            Một chặng đường mới đang chờ bn Hằng✨
+          </div>
+
+          <div class="final-photo">
+            <img src="Ảnh T&H/Ảnh_nhỏ.jpg" alt="Kỷ niệm của hai đứa" />
+          </div>
+
+          <div class="final-caption" id="finalCaption">
+            Cảm ơn vì đã là một phần thanh xuân của tui.
+          </div>
+
+          <div class="final-note" id="finalNote">
+            Đi thật xa để khám phá thế giới nhaaa 🌍 Còn mấy chuyện chưa kể, mấy
+            chỗ chưa đi, mấy tấm hình chưa chụp... để dành ngày gặp lại kể tiếp!
+            Nhớ giữ lời hứa gặp lại đó nghen :))
+          </div>
+
+          <div class="final-actions">
+            <button class="final-extra" id="finalExtra">
+              Còn một điều nữa… ♡
+            </button>
+          </div>
+
+          <button class="final-back" id="finalBack">← Đọc lại thư</button>
+        </div>
+      </section>
+      <div id="transition"></div>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
