@@ -243,6 +243,53 @@ body {
   background: #000;
   perspective: 1000px;
   overflow: hidden;
+  isolation: isolate;
+}
+.scene2-background {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center;
+  background: #050208;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.8s ease;
+  filter: brightness(1.8);
+}
+#universeScene.active .scene2-background {
+  opacity: 1;
+}
+.scene2-video-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse at 50% 45%,
+      rgba(12, 3, 15, 0.12),
+      rgba(0, 0, 0, 0.56) 78%
+    ),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.3), rgba(8, 1, 12, 0.48));
+  opacity: 0;
+  transition: opacity 1.8s ease;
+}
+#universeScene.active .scene2-video-overlay {
+  opacity: 1;
+}
+#stars {
+  z-index: 2;
+  pointer-events: none;
+}
+#universe {
+  z-index: 3;
+}
+#universeScene .universe-next {
+  z-index: 20;
 }
 .universe-next {
   position: absolute;
@@ -448,6 +495,17 @@ body {
 
   border-radius: 8px;
 } /* glowing hearts */
+/* Video khung ngang */
+.memory-video.landscape {
+  width: 220px;
+  height: 125px;
+}
+
+/* Video khung dọc */
+.memory-video.portrait {
+  width: 115px;
+  height: 150px;
+}
 
 .glow-heart {
   width: 55px;
@@ -1738,5 +1796,26 @@ body {
   }
   100% {
     transform: translateY(-15px) translateX(-6px) rotate(-4deg);
+  }
+}
+
+/* Scene 2 background effects respect reduced-motion preferences. */
+@media (prefers-reduced-motion: reduce) {
+  .scene2-background,
+  .scene2-video-overlay {
+    transition-duration: 0.01ms;
+  }
+  .star,
+  .memory-text,
+  .universe-next {
+    animation: none !important;
+  }
+  .universe-object {
+    transition: none !important;
+  }
+}
+@media (max-width: 699px) {
+  .scene2-background {
+    object-position: center center;
   }
 }

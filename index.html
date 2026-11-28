@@ -22,7 +22,7 @@
         <div class="chat-phone">
           <header class="chat-header">
             <div class="avatar">
-              <img src="Ảnh T&H/Thanh Trúc.jpg" alt="Thúy Hằng" />
+              <img src="Ảnh T&H/Thanh Trúc.jpg" alt="Thanh Trúc" />
             </div>
 
             <div class="header-info">
@@ -94,6 +94,19 @@
   ====================================================== -->
 
       <section id="universeScene" class="scene">
+        <video
+          id="scene2Background"
+          class="scene2-background"
+          src="Vid%20T%26H/Background.mp4"
+          autoplay
+          muted
+          loop
+          playsinline
+          webkit-playsinline
+          preload="auto"
+          aria-hidden="true"
+        ></video>
+        <div class="scene2-video-overlay" aria-hidden="true"></div>
         <div id="stars"></div>
 
         <div id="universe"></div>
@@ -340,6 +353,8 @@
           <button class="final-back" id="finalBack">← Đọc lại thư</button>
         </div>
       </section>
+      <!-- Nhạc nền riêng cho Scene 2 -->
+      <audio id="scene2Music" src="audio/phep-mau-piano.mp3" preload="auto" loop></audio>
       <div id="transition"></div>
     </div>
     <script src="script.js"></script>

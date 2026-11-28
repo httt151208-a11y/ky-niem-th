@@ -73,8 +73,19 @@ const STORY = {
     },
 
     {
+      type: "video",
+      src: "Vid T&H/Vid_3.mp4",
+    },
+
+    {
       type: "photo",
       src: "Ảnh T&H/Ảnh_11.jpg",
+    },
+
+    {
+      type: "video",
+      src: "Vid T&H/Vid_4.mp4",
+      orientation: "landscape",
     },
 
     {
@@ -93,18 +104,42 @@ const STORY = {
     },
 
     {
+      type: "video",
+      src: "Vid T&H/Vid_5.mp4",
+      orientation: "portrait",
+    },
+
+    {
       type: "photo",
       src: "Ảnh T&H/Ảnh_tối.jpg",
+    },
+
+    {
+      type: "video",
+      src: "Vid T&H/Vid_6.mp4",
     },
 
     {
       type: "photo",
       src: "Ảnh T&H/Ảnh_gương.jpg",
     },
+
+    {
+      type: "video",
+      src: "Vid T&H/Vid_7.mp4",
+    },
+
     {
       type: "photo",
       src: "Ảnh T&H/Ảnh_học.jpg",
     },
+
+    {
+      type: "video",
+      src: "Vid T&H/Vid_8.mp4",
+      orientation: "portrait",
+    },
+
     {
       type: "photo",
       src: "Ảnh T&H/Ảnh_kính.jpg",
@@ -256,6 +291,23 @@ const scenes = {
 };
 
 const transition = document.getElementById("transition");
+const scene2Background = document.getElementById("scene2Background");
+const scene2Music = document.getElementById("scene2Music");
+if (scene2Music) scene2Music.volume = 0.55;
+
+// Keep the video mounted once; resume it when Scene 2 becomes active.
+function playScene2Background() {
+  if (!scene2Background || !scenes.universe.classList.contains("active"))
+    return;
+  const attempt = scene2Background.play();
+  if (attempt && typeof attempt.catch === "function")
+    attempt.catch(() => {
+      // Autoplay may be blocked; the video element retains its dark fallback.
+    });
+}
+function pauseScene2Background() {
+  if (scene2Background) scene2Background.pause();
+}
 
 function switchScene(next) {
   Object.values(scenes).forEach((scene) => {
@@ -263,6 +315,26 @@ function switchScene(next) {
   });
 
   scenes[next].classList.add("active");
+  if (next === "universe") {
+    requestAnimationFrame(playScene2Background);
+  } else {
+    pauseScene2Background();
+  }
+
+  // Giữ cùng một bản nhạc chạy xuyên suốt Scene 2, 3 và 4.
+  // Khi quay về Scene 1 thì tạm dừng nhạc.
+  if (["universe", "letter", "final"].includes(next)) {
+    if (scene2Music) {
+      const musicAttempt = scene2Music.play();
+      if (musicAttempt && typeof musicAttempt.catch === "function") {
+        musicAttempt.catch(() => {
+          console.warn("Trình duyệt đã chặn phát nhạc.");
+        });
+      }
+    }
+  } else {
+    if (scene2Music) scene2Music.pause();
+  }
 }
 
 /* =========================================================
@@ -270,6 +342,18 @@ function switchScene(next) {
               ========================================================= */
 
 document.getElementById("startButton").addEventListener("click", () => {
+  // Phát nhạc ngay trong thao tác chạm/click của người dùng để tránh bị chặn autoplay.
+  if (scene2Music) {
+    scene2Music.currentTime = 0;
+    const musicAttempt = scene2Music.play();
+    if (musicAttempt && typeof musicAttempt.catch === "function") {
+      musicAttempt.catch(() => {
+        console.warn(
+          "Không thể tự phát nhạc; hãy kiểm tra quyền âm thanh của trình duyệt.",
+        );
+      });
+    }
+  }
   transition.classList.add("show");
 
   setTimeout(() => {
@@ -401,6 +485,9 @@ function createUniverse() {
       const video = document.createElement("video");
 
       video.className = "memory-video";
+      if (memory.orientation) {
+        video.classList.add(memory.orientation);
+      }
 
       // Phải có thuộc tính muted + playsinline thì iPhone/Safari mới cho tự phát
       video.defaultMuted = true;
@@ -416,6 +503,15 @@ function createUniverse() {
       video.disablePictureInPicture = true;
 
       video.src = memory.src;
+
+      // Đảm bảo video tự lặp lại khi phát hết
+      video.loop = true;
+      video.setAttribute("loop", "");
+
+      video.addEventListener("ended", () => {
+        video.currentTime = 0;
+        video.play().catch(() => {});
+      });
 
       video.addEventListener("error", () => {
         console.warn("Không tải/phát được video:", memory.src);
@@ -920,6 +1016,9 @@ document.addEventListener("visibilitychange", () => {
   if (!document.hidden) keepVideosPlaying();
 });
 window.addEventListener("pageshow", keepVideosPlaying);
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) playScene2Background();
+});
 
 /* =========================================================
               LETTER — SCENE 3 SEQUENCE
