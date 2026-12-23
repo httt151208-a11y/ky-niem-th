@@ -204,27 +204,22 @@ const STORY = {
       type: "photo",
       src: "Ảnh T&H/Ảnh_chề.jpg",
     },
-
     {
       type: "photo",
       src: "Ảnh T&H/Ảnh_hội trại.jpg",
     },
-
     {
       type: "photo",
       src: "Ảnh T&H/Ảnh_liếc.jpg",
     },
-
     {
       type: "photo",
       src: "Ảnh T&H/Ảnh_nhăn.jpg",
     },
-
     {
       type: "photo",
       src: "Ảnh T&H/Ảnh_spicy.jpg",
     },
-
     {
       type: "photo",
       src: "Ảnh T&H/Ảnh_tổng kết.jpg",
