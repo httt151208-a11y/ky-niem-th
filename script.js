@@ -18,36 +18,6 @@ const STORY = {
 
   memories: [
     {
-      type: "text",
-      text: "remember this?",
-      size: "large",
-    },
-
-    {
-      type: "text",
-      text: "our first little memory",
-      size: "medium",
-    },
-
-    {
-      type: "text",
-      text: "you made me smile",
-      size: "small",
-    },
-
-    {
-      type: "text",
-      text: "stay a little longer",
-      size: "large",
-    },
-
-    {
-      type: "text",
-      text: "that one random day",
-      size: "medium",
-    },
-
-    {
       type: "photo",
       src: "Ảnh T&H/Ảnh_nhậu.jpg",
     },
@@ -234,25 +204,73 @@ const STORY = {
       type: "photo",
       src: "Ảnh T&H/Ảnh_chề.jpg",
     },
+
     {
       type: "photo",
       src: "Ảnh T&H/Ảnh_hội trại.jpg",
     },
+
     {
       type: "photo",
       src: "Ảnh T&H/Ảnh_liếc.jpg",
     },
+
     {
       type: "photo",
       src: "Ảnh T&H/Ảnh_nhăn.jpg",
     },
+
     {
       type: "photo",
       src: "Ảnh T&H/Ảnh_spicy.jpg",
     },
+
     {
       type: "photo",
       src: "Ảnh T&H/Ảnh_tổng kết.jpg",
+    },
+    {
+      type: "photo",
+      src: "Ảnh T&H/Ảnh_13.jpg",
+    },
+    {
+      type: "photo",
+      src: "Ảnh T&H/Ảnh_14.jpg",
+    },
+    {
+      type: "photo",
+      src: "Ảnh T&H/Ảnh_15.jpg",
+    },
+    {
+      type: "photo",
+      src: "Ảnh T&H/Ảnh_16.PNG",
+    },
+    {
+      type: "photo",
+      src: "Ảnh T&H/Ảnh_17.PNG",
+    },
+    {
+      type: "photo",
+      src: "Ảnh T&H/Ảnh_18.jpg",
+    },
+    {
+      type: "photo",
+      src: "Ảnh T&H/Ảnh_19.jpg",
+    },
+
+    {
+      type: "photo",
+      src: "Ảnh T&H/Ảnh_21.PNG",
+    },
+
+    {
+      type: "video",
+      src: "Vid T&H/Vid_9.mp4",
+    },
+    {
+      type: "video",
+      src: "Vid T&H/Vid_10.mp4",
+      orientation: "portrait",
     },
   ],
 
